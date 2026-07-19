@@ -19,7 +19,7 @@ description: 飞书云端文档通用管理 — 创建/读取/更新/删除/备�
 执行任何操作前，逐项确认：
 
 - [ ] CLI 可用：`npx @larksuite/cli@latest --help`
-- [ ] 环境变量已设置：`FEISHU_APP_ID` 和 `FEISHU_APP_SECRET`
+- [ ] 环境变量已设置：`LARK_APP_ID` / `LARK_APP_SECRET`（larksuite/cli 标准变量），兼容 `FEISHU_APP_ID` / `FEISHU_APP_SECRET`
 - [ ] OAuth 已登录：`npx @larksuite/cli@latest auth status`
 - [ ] 若未登录，引导执行：`npx @larksuite/cli@latest auth login --domain docs,drive,wiki`
 
@@ -106,11 +106,12 @@ npx @larksuite/cli@latest docs +fetch --doc {token} --doc-format markdown > back
 |------|------|----------|
 | 全量覆盖 overwrite | 高 | `npx @larksuite/cli@latest docs +update --doc {token} --command overwrite --doc-format markdown --content "$(cat {file})"` |
 | 末尾追加 append | 低 | `npx @larksuite/cli@latest docs +update --doc {token} --command append --doc-format markdown --content "{content}"` |
-| 开头插入 prepend | 低 | `npx @larksuite/cli@latest docs +update --doc {token} --command prepend --doc-format markdown --content "{content}"` |
 | 文本替换 str_replace | 低 | `npx @larksuite/cli@latest docs +update --doc {token} --command str_replace --pattern "{old}" --content "{new}"` |
 | 块后插入 block_insert_after | 低 | `npx @larksuite/cli@latest docs +update --doc {token} --command block_insert_after --block-id {blk_id} --content "{xml}"` |
+| 复制块并插入 block_copy_insert_after | 低 | `npx @larksuite/cli@latest docs +update --doc {token} --command block_copy_insert_after --block-id {anchor} --src-block-ids "{id1,id2}"` |
 | 替换块 block_replace | 中 | `npx @larksuite/cli@latest docs +update --doc {token} --command block_replace --block-id {blk_id} --content "{xml}"` |
 | 删除块 block_delete | 高 | `npx @larksuite/cli@latest docs +update --doc {token} --command block_delete --block-id "{id1,id2}"` |
+| 移动块 block_move_after | 中 | `npx @larksuite/cli@latest docs +update --doc {token} --command block_move_after --block-id {blk_id} --target-block-id {anchor}` |
 | 复杂重组 | 高 | 先 `block_insert_after` 后 `block_delete`（两步安全模式） |
 
 **Sheet 写入：**
@@ -274,7 +275,7 @@ npx @larksuite/cli@latest docs +create --doc-format markdown --title "{t}" --con
 npx @larksuite/cli@latest docs +fetch --doc {token} --doc-format markdown
 
 # 更新 docx（8种模式）
-npx @larksuite/cli@latest docs +update --doc {token} --command {overwrite|append|prepend|str_replace|block_insert_after|block_replace|block_delete|block_move_after}
+npx @larksuite/cli@latest docs +update --doc {token} --command {overwrite|append|str_replace|block_insert_after|block_copy_insert_after|block_replace|block_delete|block_move_after}
 
 # 导出
 npx @larksuite/cli@latest drive +export --token {token} --doc-type {type} --file-extension {pdf|markdown|xlsx|csv}
@@ -318,14 +319,13 @@ npx @larksuite/cli@latest wiki +node-create --space-id {id} --title "{t}" --cont
 ```
 
 ## 关键标识
+<!-- 敏感信息已移除 -->
 
 | 项目 | 值 |
 |------|-----|
-| App ID | `cli_aad68811f4f8dbdf` |
 | Wiki 节点 | `Bds1wqc3QiiC3Zk8Mh4cy65xnof` |
 | Space ID | `7590246970275400668` |
 | Doc Token（示例） | `Gm77dW8Qyot8y4xFDV0cRSYknZb` |
-| Carl 用户 | `ou_348a4bd7046777f2f4f86ac6d387a06b` |
 
 ## 审计日志
 
